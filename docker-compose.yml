@@ -4,7 +4,7 @@ services:
     ports:
       - "6333:6333"
     volumes:
-      - qdrant_data:/qdrant/storage
+      - ./data/qdrant:/qdrant/storage
     restart: unless-stopped
 
   ollama:
@@ -12,7 +12,7 @@ services:
     ports:
       - "11434:11434"
     volumes:
-      - ollama_data:/root/.ollama
+      - ./data/ollama:/root/.ollama
     restart: unless-stopped
 
   neo4j:
@@ -23,7 +23,7 @@ services:
     environment:
       NEO4J_AUTH: neo4j/${NEO4J_PASSWORD}
     volumes:
-      - neo4j_data:/data
+      - ./data/neo4j:/data
     restart: unless-stopped
 
   mem0-mcp:
@@ -61,8 +61,3 @@ services:
       - ollama
       - neo4j
     restart: unless-stopped
-
-volumes:
-  qdrant_data:
-  ollama_data:
-  neo4j_data:
